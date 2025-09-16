@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>StartLivre • Prompt do Mentor</title>
+  <meta name="description" content="Página para copiar o prompt do Mentor do StartLivre e instruções de uso no ChatGPT ou DeepSeek." />
+  <style>
+    :root {
+      --roxo: #521b75;
+      --verde: #039990;
+      --bg: #f6f5f9;
+      --ink: #1f1b2d;
+      --muted: #6d6880;
+      --card: #ffffff;
+      --radius: 16px;
+      --shadow: 0 10px 25px rgba(31,27,45,0.08);
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, "Helvetica Neue", Arial;
+      color: var(--ink);
+      background: linear-gradient(180deg, #faf9fc 0%, var(--bg) 60%);
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: radial-gradient(1200px 400px at 10% 0%, rgba(3,153,144,0.15), transparent 60%),
+                  radial-gradient(1200px 400px at 90% -10%, rgba(82,27,117,0.18), transparent 60%),
+                  linear-gradient(90deg, var(--roxo), var(--verde));
+      color: #fff;
+      padding: 32px 20px 24px;
+    }
+    .container { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+    .brand {
+      display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    }
+    .logo {
+      width: 56px; height: 56px;
+      border-radius: 14px;
+      background: #fff;
+      box-shadow: var(--shadow);
+      display: grid; place-items: center;
+      overflow: hidden;
+    }
+    .logo img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      display: block;
+    }
+    .title { line-height: 1.2; }
+    .title h1 { margin: 0; font-size: 1.9rem; font-weight: 800; letter-spacing: -0.02em; }
+    .title p { margin: 6px 0 0; opacity: 0.95; font-weight: 500; }
+
+    main { padding: 28px 0 60px; flex: 1; }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      margin: 18px 0;
+      border: 1px solid rgba(82,27,117,0.08);
+    }
+    .card h2 { margin-top: 0; font-size: 1.25rem; letter-spacing: -0.01em; }
+    .hint { color: var(--muted); font-size: 0.95rem; }
+
+    .prompt-wrap { position: relative; }
+    textarea#prompt {
+      width: 100%;
+      min-height: 260px;
+      resize: vertical;
+      border-radius: 14px;
+      padding: 16px 56px 16px 16px;
+      border: 1px solid rgba(31,27,45,0.14);
+      outline: none;
+      box-shadow: inset 0 1px 0 rgba(31,27,45,0.04);
+      font-size: 0.98rem;
+      line-height: 1.5;
+      background: #fbfbfe;
+    }
+    .copy-btn {
+      position: absolute; right: 10px; top: 10px;
+      border: none; background: var(--roxo); color: #fff;
+      padding: 10px 14px; border-radius: 12px; cursor: pointer;
+      font-weight: 700; box-shadow: 0 6px 14px rgba(82,27,117,0.25);
+      transition: transform .05s ease-in-out, background .2s;
+    }
+    .copy-btn:hover { background: #6b2a9f; }
+    .copy-btn:active { transform: translateY(1px); }
+
+    .steps { display: grid; gap: 14px; }
+    .step {
+      display: grid; grid-template-columns: 60px 1fr; gap: 14px; align-items: start;
+      padding: 12px; border-radius: 12px; background: #f9f8fc; border: 1px dashed rgba(82,27,117,0.18);
+    }
+    .step .num {
+      min-width: 60px; height: 36px; border-radius: 10px; display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--verde), #04b8ae); color: #fff; font-weight: 800;
+      box-shadow: 0 6px 14px rgba(3,153,144,0.25);
+      padding: 0 6px;
+      font-size: 0.85rem;
+      text-align: center;
+    }
+    .step h3 { margin: 0 0 4px; font-size: 1.05rem; }
+    .kbd { background: #eef2ff; color: #2b2b50; border: 1px solid #d7dbff; padding: 2px 6px; border-radius: 6px; font-family: ui-monospace; font-size: 0.9em; }
+
+    footer {
+      background: var(--roxo);
+      color: #fff;
+      padding: 20px 0;
+    }
+    footer .container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      font-weight: bold;
+    }
+    footer a {
+      color: #fff;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    footer a:hover { text-decoration: underline; }
+    footer svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+    a.button {
+      display: inline-flex; align-items: center; gap: 8px;
+      text-decoration: none; color: #fff;
+      background: var(--verde);
+      padding: 10px 14px;
+      border-radius: 12px; font-weight: 800;
+      box-shadow: 0 6px 14px rgba(3,153,144,0.25);
+    }
+    a.button:hover { filter: brightness(1.05); }
+
+    @media (max-width: 640px) {
+      .title h1 { font-size: 1.6rem; }
+      textarea#prompt { min-height: 220px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <img src="STLogoIcone.png" alt="Logo StartLivre">
+        </div>
+        <div class="title">
+          <h1>StartLivre • Prompt do Mentor</h1>
+          <p>Use o mentor para montar o Canvas e o Pitch, alinhados à CIELB.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="card">
+        <h2>Copie o prompt</h2>
+        <p class="hint">Cole este texto no ChatGPT (versão gratuita) ou DeepSeek para ativar o mentor.</p>
+        <div class="prompt-wrap">
+          <button class="copy-btn" id="copyBtn" aria-label="Copiar prompt">Copiar</button>
+          <textarea id="prompt" spellcheck="false">Você será um mentor do evento StartLivre. Sua função é ajudar nossa equipe a montar o Canvas (com os blocos Problema, Público-Alvo, Proposta de Valor, Solução, Recursos-chave e Impacto esperado) e preparar um Pitch de 30s a 1min, alinhado aos princípios e à confissão de fé da CIELB.
+
+Use como base de conhecimento este conteúdo: https://haktonsena.github.io/startlivre-mentor/mentor.html
+</textarea>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Como usar o mentor</h2>
+        <div class="steps">
+          <div class="step"><div class="num">1</div><div><h3>Abrir a IA e colar o prompt</h3><p>Abra o <strong>ChatGPT</strong> ou <strong>DeepSeek</strong> e cole o prompt.</p></div></div>
+          <div class="step"><div class="num">2</div><div><h3>Questione bloco a bloco</h3><p>Peça ajuda para preencher cada bloco do Canvas.</p></div></div>
+          <div class="step"><div class="num">3</div><div><h3>Peça o Pitch</h3><p>Solicite um pitch de 30s a 1min com problema, solução e impacto esperado.</p></div></div>
+          <div class="step"><div class="num">4</div><div><h3>Refinar e ensaiar</h3><p>Peça variações, ajuste e ensaie.</p></div></div>
+        </div>
+      </section>
+
+      <!-- DICA -->
+      <section class="card">
+        <div class="step">
+          <div class="num">DICA</div>
+          <div>
+            <p>Se a IA travar, digite <span class="kbd">continue</span>. Para resumos finais, peça um <em>checklist</em> do Canvas e do Pitch.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <a class="button" href="https://haktonsena.github.io/startlivre-mentor/mentor.html" target="_blank" rel="noopener">Base de conhecimento</a>
+      <a href="https://chat.openai.com/" target="_blank" rel="noopener">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-9.09 5.88 8 8 0 0 0 0 12.24A10 10 0 0 0 12 22a10 10 0 0 0 9.09-5.88 8 8 0 0 0 0-12.24A10 10 0 0 0 12 2z"/></svg>
+        ChatGPT
+      </a>
+      <a href="https://www.deepseek.com/" target="_blank" rel="noopener">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 0L24 6v6l-12 6L0 12V6z"/><path d="M0 12l12 6 12-6v6l-12 6-12-6z"/></svg>
+        DeepSeek
+      </a>
+      <a href="https://www.evangelicalivre.org.br/" target="_blank" rel="noopener">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 2c4.4 0 8 3.6 8 8s-3.6 8-8 8-8-3.6-8-8 3.6-8 8-8Zm0 1a7 7 0 0 0-1 13.9V14H9v-2h2v-1.5a3 3 0 0 1 3-3h1V6.1A7 7 0 0 0 12 5Z"/></svg>
+        CIELB
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('copyBtn');
+    const ta = document.getElementById('prompt');
+    function copyPrompt() {
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      const txt = ta.value;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(txt).then(() => flash());
+      } else {
+        document.execCommand('copy');
+        flash();
+      }
+    }
+    function flash() {
+      const original = btn.textContent;
+      btn.textContent = 'Copiado!';
+      btn.style.background = 'var(--verde)';
+      setTimeout(() => { btn.textContent = original; btn.style.background = 'var(--roxo)'; }, 1600);
+    }
+    btn.addEventListener('click', copyPrompt);
+  </script>
+</body>
+</html>
